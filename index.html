@@ -1,435 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>A-Frame Snowy Environment</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- A-Frame core -->
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <!-- Environment component -->
-  <script src="https://cdn.jsdelivr.net/npm/aframe-environment-component@1.3.1/dist/aframe-environment-component.min.js"></script>
-
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component@1.3.1/dist/aframe-environment-component.min.js"></script>
+    <script src="https://ideaspacevr.github.io/aframe-particle-system-component/dist/aframe-particle-system-component.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Environment</title>
 </head>
 <body>
-  <a-scene>
-    <a-sky color="#B7C9E2"></a-sky>
-    <!-- Snowy environment preset -->
-   
-    <a-entity id="ground"
-              environment="preset: forest;
-              dressingAmount:500;
-              fog: 0 ;
-              skyColor: #B7C9E2;
-              skyType:color ;
-              groundType: hills;
-              groundTexture: walkernoise;
-              groundColor: white;
-              groundColor2: #E8E8E8;
-              dressingColor: #C8DAC2" >
-            </a-entity>
-           
-    <!-- Camera -->
-    <a-entity camera position="0 2.4 0" look-controls wasd-controls></a-entity>
+    <a-scene>
 
-    <!-- Example object -->
-    <a-entity position="0 0 0"
-     animation="property: rotation;
-                     from: 0 0 0;
-                     to: 0 -360 0;
-                     loop: true;
-                     dur: 5000;
-                     easing: linear
-                     " position : 0, 0, 0>>
-      <a-sphere position="0 0.6 -3" rotation="0 45 0" color="#ffffff" radius= "0.8"></a-sphere>
-      <a-sphere position="0 1.5 -3" rotation="0 45 0" color="#ffffff" radius= "0.6" ></a-sphere>
-      <a-sphere position="0 2.2 -3" rotation="0 45 0" color="#ffffff" radius= "0.4" ></a-sphere>
-      <a-sphere position="0.28 2.2 -3.15" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.3 2.2 -2.9." rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.4 1.8.2 -3" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.5 1.5.2 -3" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.63 0.9.2 -3" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
+        <img id="santa" src="santa.png">
+        <img id="bigfoot" src="bigfoot.jpg">
 
-      <a-cylinder color="#000000" radius= "0.8" height="0.05" position="0 2.4 -3" ></a-cylinder>
-      <a-cylinder color="#000000" radius= "0.4" height="1.2" position="0 3 -3" ></a-cylinder>
-      <a-cone color="#FFA500" radius-top="0.025" radius-bottom= "0.075" height="0.2" position="0.5 2.1 -3.03 " rotation = "100 90 0" ></a-cone>
-      <a-cylinder color="#964B00" height="2" radius="0.05" position="0 1.4 -3" rotation ="123 72 60"></a-cylinder>
-      <a-cylinder color="#964B00" height="0.8" radius="0.05" position="0 1.6 -4.15" rotation ="123 72 90"></a-cylinder>
-      <a-cylinder color="#964B00" height="0.9" radius="0.05" position="0.1 1.55 -2" rotation ="20 0 360"></a-cylinder>
+        <a-text id="dialogueBox"
+        value="i bigfoot"
+        position="9.735 2.718 27.668"
+        rotation="0 180 0"
+        width="4"
+        color="#FFF"></a-text>
 
-   
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="0 0.1 -3.5"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="0 0.1 -2.5"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -2.5" rotation=" 0 0 45"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -3.5" rotation=" 0 0 45"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -3.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -2.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="-1 0.1 -2.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="-1 0.1 -3.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="1 0.1 -3.5" rotation=" 0 0 45"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="1 0.1 -2.5" rotation=" 0 0 45"></a-box>
-    ></a-entity>
+        <a-entity camera position="0 2.4 0" look-controls wasd-controls></a-entity>
+
+        <a-entity animation="
+            property: rotation;
+            from: 0 0 0;
+            to: 0 -360 0;
+            loop: true;
+            dur: 5000;
+            easing: linear"
+            position: 0, 0, 0>>
 
 
-     <a-entity position="7 0 11"
-     animation="property: rotation;sa
-                     from: 0 0 0;
-                     to: 0 -360 0;
-                     loop: true;
-                     dur: 5000;
-                     easing: linear
-                     " position : 0, 0, 0>>
-      <a-sphere position="0 0.6 -3" rotation="0 45 0" color="#ffffff" radius= "0.8"></a-sphere>
-      <a-sphere position="0 1.5 -3" rotation="0 45 0" color="#ffffff" radius= "0.6" ></a-sphere>
-      <a-sphere position="0 2.2 -3" rotation="0 45 0" color="#ffffff" radius= "0.4" ></a-sphere>
-      <a-sphere position="0.28 2.2 -3.15" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.3 2.2 -2.9." rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.4 1.8.2 -3" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.5 1.5.2 -3" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
-      <a-sphere position="0.63 0.9.2 -3" rotation="0 45 0" color="#000000" radius= "0.1" ></a-sphere>
+            <a-sphere position="0 0.6 -3" rotation="0 45 0" color="white" radius="0.8"></a-sphere>
+            <a-sphere position="0 1.5 -3" rotation="0 45 0" color="white" radius="0.6"></a-sphere>
+            <a-sphere position="0 2.2 -3" rotation="0 45 0" color="white" radius="0.4"></a-sphere>
+            <a-sphere position="0.35 2.2 -3.15" rotation="0 45 0" color="black" radius="0.03"></a-sphere>
+            <a-sphere position="0.37 2.2 -2.9" rotation="0 45 0" color="black" radius="0.03"></a-sphere>
+            <a-sphere position="0.405 1.8 -3.025" rotation="0 45 0" color="black" radius="0.1"></a-sphere>
+            <a-sphere position="0.469 1.7 -3.025" rotation="0 45 0" color="black" radius="0.1"></a-sphere>
+            <a-sphere position="0.513 1.545 -3.025" rotation="0 45 0" color="black" radius="0.1"></a-sphere>
 
-      <a-cylinder color="#000000" radius= "0.8" height="0.05" position="0 2.4 -3" ></a-cylinder>
-      <a-cylinder color="#000000" radius= "0.4" height="1.2" position="0 3 -3" ></a-cylinder>
-      <a-cone color="#FFA500" radius-top="0.025" radius-bottom= "0.075" height="0.2" position="0.5 2.1 -3.03 " rotation = "100 90 0" ></a-cone>
-      <a-cylinder color="#964B00" height="2" radius="0.05" position="0 1.4 -3" rotation ="123 72 60"></a-cylinder>
-      <a-cylinder color="#964B00" height="0.8" radius="0.05" position="0 1.6 -4.15" rotation ="123 72 90"></a-cylinder>
-      <a-cylinder color="#964B00" height="0.9" radius="0.05" position="0.5 1.15 -2.15" rotation ="290 20 90"></a-cylinder>
+            <a-cone position="0.469 2.1 -3.03" rotation="-65.911 170.843 100.907" color="orange" height="0.2" radius-bottom ="0.075" radius-top="0.025"></a-cone>
 
-   
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="0 0.1 -3.5"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="0 0.1 -2.5"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -2.5" rotation=" 0 0 45"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -3.5" rotation=" 0 0 45"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -3.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#5E3D2A" scale=" 2 0.25 0.25" position="0 0.1 -2.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="-1 0.1 -2.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="-1 0.1 -3.5" rotation=" 0 0 135"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="1 0.1 -3.5" rotation=" 0 0 45"></a-box>
-    <a-box color="#97C1E6" scale=" 2 0.25 0.25" position="1 0.1 -2.5" rotation=" 0 0 45"></a-box>
-    ></a-entity>
+            <a-cylinder color="black" radius="0.8" height="0.05" position="0 2.4 -3"></a-cylinder>
+            <a-cylinder color="black" radius="0.4" height="1.2" position="0 3 -3"></a-cylinder>
 
-    <a-cone color="#05472A" radius-top="4" radius-bottom= "6" height="4" position="11 3 0 " rotation = "0 0 0" ></a-cone>
-        <a-cone color="#ffffff" radius-top="4.1" radius-bottom= "6.1" height="3.3" position="11 3 0 " rotation = "0 0 0" ></a-cone>
-    <a-cone color="#05472A" radius-top="3" radius-bottom= "5" height="4" position="11 7 0 " rotation = "0 0 0" ></a-cone>
-    <a-cone color="#ffffff" radius-top="3.1" radius-bottom= "5.1" height="3.3" position="11 7 0 " rotation = "0 0 0" ></a-cone>
-    <a-cone color="#05472A" radius-top="0" radius-bottom= "4" height="5" position="11 11 0 " rotation = "0 0 0" ></a-cone>
-    <a-cone color="#ffffff" radius-top="0.1" radius-bottom= "4.1" height="4.5" position="11 11 0 " rotation = "0 0 0" ></a-cone>
-    <a-cylinder color="#964B00" height="2" radius="2" position="11 1 0" rotation ="0 0 0"></a-cylinder>
- 
-    <a-entity position="12 11 0">
-      <a-cone color="#FFD700" radius-top="0" radius-bottom= "0.75" height="2" position="-1 4 0 " rotation = "0 0 0" ></a-cone>
-      <a-cone color="#FFD700" radius-top="0" radius-bottom= "0.75" height="2" position="-2 3 0 " rotation = "0 0 90" ></a-cone>
-      <a-cone color="#FFD700" radius-top="0" radius-bottom= "0.75" height="2" position="0 3 0 " rotation = "0 0 270" ></a-cone>
-      <a-cone color="#FFD700" radius-top="0" radius-bottom= "0.75" height="2" position="-0.5 2.2 0 " rotation = "0 0 220" ></a-cone>
-      <a-cone color="#FFD700" radius-top="0" radius-bottom= "0.75" height="2" position="-1.5 2.2 0 " rotation = "0 0 140" ></a-cone>
-    </a-entity>
+            <a-cylinder color="#964B00" radius="0.05" height="2" position="0.04 1.317 -2.71" rotation="123 72 60" scale="1 0.711 1"></a-cylinder>
+            <a-cylinder color="#964B00" radius="0.05" height="0.8" position="-0.279 1.862 -3.96" rotation="0.23 -58.398 17.118"></a-cylinder>
+            <a-cylinder color="#964B00" radius="0.05" height="0.9" position="0.51 1.233 -2.204" rotation="-75.041 -75.629 -173.64" scale="1 1 1.042"></a-cylinder>
+            <a-cylinder color="#964B00" radius="0.05" height="0.9" position="-0.037 1.215 -3.56" rotation="1.111 122.08 128.017" scale="1 1 1.042"></a-cylinder>
 
-    <script>
-            for(let i = 0; i < 1000; i++)  {
-               
-                let snowflake = document.createElement("a-sphere");
-
-                let x = Math.random() * 80 - 50;
-                let y = Math.random() * 40 + 5;
-                let z = Math.random() * 80 - 50;
-
-                snowflake.setAttribute("position", `${x} ${y} ${z}`);
-                snowflake.setAttribute("radius", "0.05");
-                snowflake.setAttribute("color", "white");
-
-                snowflake.setAttribute("animation", {
-                    property: "position",
-                    to: `${x + 3} 0 ${z}`,
-                    dur: Math.random() * 5000 + 3000,
-                    loop: true,
-                    easing: "linear"
-                });
-
-                document.querySelector("a-scene").appendChild(snowflake);
-          }
-   
-
-     </script>
-    <a-entity position="11 0 6">
-      <a-box color="#FF0000" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
+            <a-box color="#97C1E6" scale="2 0.25 0.25" position="0 0.1 -3.5"></a-box>
+            <a-box color="#97C1E6" scale="2 0.25 0.25" position="0 0.1 -2.5"></a-box>
+            <a-box color="#5E3D2A" scale="2 0.25 0.25" position="0 0.1 -2.5" rotation="0 0 45"></a-box>
+            <a-box color="#5E3D2A" scale="2 0.25 0.25" position="0 0.1 -3.5" rotation="0 0 45"></a-box>
+            <a-box color="#5E3D2A" scale="2 0.25 0.25" position="0 0.1 -3.5" rotation="0 0 135"></a-box>
+            <a-box color="#5E3D2A" scale="2 0.25 0.25" position="0 0.1 -2.5" rotation="0 0 135"></a-box>
+            <a-box color="#97C1E6" scale="2 0.25 0.25" position="-1 0.1 -2.5" rotation="0 0 135"></a-box>
+            <a-box color="#97C1E6" scale="2 0.25 0.25" position="-1 0.1 -3.5" rotation="0 0 135"></a-box>
+            <a-box color="#97C1E6" scale="2 0.25 0.25" position="1 0.1 -3.5" rotation="0 0 45"></a-box>
+            <a-box color="#97C1E6" scale="2 0.25 0.25" position="1 0.1 -2.5" rotation="0 0 45"></a-box>
+        ></a-entity>
 
 
-      <a-entity position="0 0 0">
-      <a-box color="#FF0000" scale=" 0.1 2 1" position="0.45 0 0"></a-box>
-      <a-box color="#FF0000" scale=" 0.1 2 1" position="-0.45 0 0"></a-box>
-      <a-box color="#FF0000" scale=" 0.1 2 1" position="-0 0 0.45" rotation="0 90 0 " ></a-box>
-      <a-box color="#FF0000" scale=" 0.1 2 1" position="-0 0 -0.45" rotation="0 90 0 " ></a-box>
-      <a-box color="#FF0000" scale=" 1 0.1 1" position="0 0 0" rotation="0 90 0 " ></a-box>
-      <a-box color="#FF0000" scale=" 1 0.1 1" position="0.2 1.4 0" rotation="235 90 0 " ></a-box>
-     
-   
-      <a-box color="#FFD700" scale=" 0.2 2.1 0.1" position="0.5 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 0.1" position="0 0 -0.5" rotation="0 0 0 "></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 0.1" position="0 0 0.5" rotation="0 0 0 "></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 0.1" position="-0.5 0 0" rotation="0 0 0 "></a-box>
-      <img id="GTA6" src="GTA 6.webp">
-      <a-plane src="#GTA6" height="0.9 " width= "0.9" position="0 0.1 0 " rotation=" 270 0 270"></a-plane>
-      </a-entity>
+        <a-entity position="0 2.25 -15" particle-system="preset: snow; particleCount: 5000"></a-entity>
 
-     
-      <a-entity position="6 0 3.5">
-      <a-box color="#05472A" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
+        <a-plane src="#bigfoot" height="5" width="4" position="8.560 2.549 29.855" rotation="180 2.542 180"></a-plane>
 
+        <a-plane src="#santa" height="3.75" width="9.18" position="-27.029 18.928 -30.831" rotation="0 0 0"
+            animation="property: position; to: 873.615 19.928 -30.831; dur: 100000; easing: linear; loop: false"
+        ></a-plane>
 
-      <a-entity position="8 0 5.5">
-      <a-box color="#05472A" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
+        <a-entity id="ground" environment="
+            preset: default;
+            grid: none;
+            groundTexture: walkernoise;
+            groundType: hills;
+            groundColor: white;
+            groundColor2: #E8E8E8;
+            groundFrequency: 500;
+            skyType: gradient;
+            skyColor: #0d1321;
+            horizonColor: #27548b;
+            dressing: trees;
+            dressingColor: #3E8667;
+            dressingScale: 1;
+            dressingAmount: 200
+        "></a-entity>
 
-     
-      <a-entity position="6.9 0 4.8">
-      <a-box color="#FF0000" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
-
-     
-      <a-entity position="5 0 2">
-      <a-box color="#FFD700" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
-
-      <a-entity position="5 0 -1">
-      <a-box color="#FFD700" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
-
-      <a-entity position="6 0 3.5">
-      <a-box color="#05472A" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#FFD700" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
-
-      <a-entity position="4.9 0 0.9">
-      <a-box color="#FF0000" scale=" 1 2 1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0"></a-box>
-      <a-box color="#05472A" scale=" 0.2 2.1 1.1" position="0 0 0" rotation="0 90 0 "></a-box>
-      </a-entity>
-
-
-      <a-entity position="7 0 11" scale="2 2 2">
-
-    <a-cylinder
-        position="0 1.5 0"
-        radius="0.2"
-        height="3"
-        color="white">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 0.5 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 1.2 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0.513 3.494 -0.003"
-        radius="0.21"
-        height="0.3"
-        rotation="66.365 -158.61 -67.433"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 1.9 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-        <a-cylinder
-        position="0.027 3.160 0"
-        radius="0.21"
-        height="0.3"
-        rotation="-6.517 -12.971 -25.962"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 2.6 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-torus
-        position="0.5 3 0"
-        radius="0.5"
-        radius-tubular="0.1"
-        arc="180"
-        rotation="0 0 0"
-        color="white">
-    </a-torus>
-
-    <a-sphere
-        position="1 3 0"
-        radius="0.21"
-        color="red">
-    </a-sphere>
-
-
-          <a-entity position="2 0 3" scale="1 1 1" rotation=" 0 90 0">
-
-    <a-cylinder
-        position="0 1.5 0"
-        radius="0.2"
-        height="3"
-        color="white">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 0.5 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 1.2 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0.513 3.494 -0.003"
-        radius="0.21"
-        height="0.3"
-        rotation="66.365 -158.61 -67.433"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 1.9 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-        <a-cylinder
-        position="0.027 3.160 0"
-        radius="0.21"
-        height="0.3"
-        rotation="-6.517 -12.971 -25.962"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 2.6 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-torus
-        position="0.5 3 0"
-        radius="0.5"
-        radius-tubular="0.1"
-        arc="180"
-        rotation="0 0 0"
-        color="white">
-    </a-torus>
-
-    <a-sphere
-        position="1 3 0"
-        radius="0.21"
-        color="red">
-    </a-sphere>
-
-</a-entity>
-
-
-         <a-entity position="-2 0 -8" scale="1 1 1" rotation=" 0 200 0">
-
-    <a-cylinder
-        position="0 1.5 0"
-        radius="0.2"
-        height="3"
-        color="white">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 0.5 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 1.2 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0.513 3.494 -0.003"
-        radius="0.21"
-        height="0.3"
-        rotation="66.365 -158.61 -67.433"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 1.9 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-        <a-cylinder
-        position="0.027 3.160 0"
-        radius="0.21"
-        height="0.3"
-        rotation="-6.517 -12.971 -25.962"
-        color="red">
-    </a-cylinder>
-
-    <a-cylinder
-        position="0 2.6 0"
-        radius="0.21"
-        height="0.3"
-        color="red">
-    </a-cylinder>
-
-    <a-torus
-        position="0.5 3 0"
-        radius="0.5"
-        radius-tubular="0.1"
-        arc="180"
-        rotation="0 0 0"
-        color="white">
-    </a-torus>
-
-    <a-sphere
-        position="1 3 0"
-        radius="0.21"
-        color="red">
-    </a-sphere>
-
-</a-entity>
-
-  </a-scene>
+    </a-scene>>
 </body>
 </html>
